@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Desk — Workflow Demonstration</title>
+<style>
+:root{color-scheme:light;--ink:#19262d;--muted:#63737d;--line:#e1e8e9;--bg:#f5f7f7;--card:#fff;--accent:#096b64;--accent-soft:#e0f1ed;--attention:#a44916;--attention-soft:#fdf0df;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7fc7ba;outline-offset:2px}
+header{background:#142e32;color:#fff}.top{max-width:1400px;margin:auto;padding:19px 30px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px;letter-spacing:-.4px}.logo{background:#4bb3a4;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#132f30;font-size:20px;font-weight:900}.topsmall{font-size:12px;color:#c3dbd5}
+.outline{border:1px solid #71928c;background:transparent;color:#f0fbf7;padding:8px 13px;border-radius:8px;font-weight:600}.outline:hover{background:#214447}
+main{max-width:1400px;margin:auto;padding:27px 30px 36px}.demo-note{background:#e8f1ef;border:1px solid #c9dfd9;border-radius:10px;color:#24544e;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px}
+h1{font-size:29px;line-height:1.2;letter-spacing:-.8px;margin:23px 0 5px}h2{font-size:17px;letter-spacing:-.2px;margin:0}p{margin:0}.muted{color:var(--muted)}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}.date{color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;min-height:112px}.metric label{font-size:12px;font-weight:650;color:var(--muted)}.metric strong{display:block;font-size:26px;letter-spacing:-.7px;margin:5px 0 0;line-height:1.2}.metric small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.metric.warn strong{color:var(--attention)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:15px;align-items:start}.panel{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);overflow:hidden}.panel-head{padding:15px 16px;border-bottom:1px solid var(--line)}.panel-head p{font-size:12px;margin-top:3px}.controls{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px;align-items:center}.filter{background:#fff;border:1px solid var(--line);color:#4c5a61;padding:6px 11px;border-radius:7px;white-space:nowrap;font-weight:600;font-size:12px}.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.search{flex:1;min-width:130px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:34px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:610px}th{font-size:11px;text-align:left;color:#687680;font-weight:650;background:#f8fafa;padding:10px 12px;white-space:nowrap}td{padding:13px 12px;border-top:1px solid #edf1f1;vertical-align:middle;font-size:12px}td:first-child,th:first-child{padding-left:16px}td:last-child,th:last-child{padding-right:16px}tr.selected{background:#f0f9f6}tr:hover{background:#f8fbfa}.quote-link{background:none;border:0;color:var(--accent);font-weight:720;padding:0;text-align:left;font-size:13px;line-height:1.3;white-space:nowrap}.cell-sub{color:var(--muted);font-size:11px;display:block;margin-top:3px}.amount{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.chip{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:650;white-space:nowrap}.chip.overdue,.chip.today{color:var(--attention);background:var(--attention-soft)}.chip.upcoming{color:#3b657b;background:#e9f1f7}.chip.won{color:#14634b;background:#e1f4e9}.chip.lost,.chip.paused{color:#6a7378;background:#eef1f2}.empty{padding:28px;text-align:center;color:var(--muted)}.foot{padding:10px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.detail{padding:16px}.detail-header{display:flex;justify-content:space-between;gap:8px;align-items:start}.detail-title{font-size:20px;letter-spacing:-.4px;font-weight:750}.details{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0;padding:12px;background:#f7f9f8;border-radius:9px}.details small{display:block;color:var(--muted);font-size:11px}.details strong{font-size:13px}.section-title{font-size:13px;font-weight:750;margin:17px 0 7px}.draft{width:100%;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:113px;line-height:1.55;background:#fcfdfc;color:var(--ink);font-size:12px}.small{font-size:11px;color:var(--muted);margin-top:6px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.button{border:1px solid #ccd9d5;border-radius:8px;background:white;padding:8px 11px;font-size:12px;font-weight:650;color:#254642}.button:hover{background:#edf6f2}.button.primary{background:var(--accent);color:white;border-color:var(--accent)}.button.primary:hover{background:#07554f}.button:disabled{opacity:.45;cursor:not-allowed}.button.danger{color:#904b40}.activity{padding:12px 15px;display:grid;gap:10px;border-top:1px solid var(--line)}.event{display:flex;align-items:start;gap:9px;font-size:12px}.event-dot{width:8px;height:8px;border-radius:100%;background:#2ca38b;flex:none;margin-top:5px}.event time{display:block;color:var(--muted);font-size:11px}.message{min-height:21px;color:var(--accent);font-size:11px;margin-top:8px}.footer{margin-top:18px;font-size:12px;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.top,main{padding-left:17px;padding-right:17px}.intro{align-items:start}.table-wrap{max-width:100%}}
+@media(max-width:480px){.metric strong{font-size:22px}.metric{padding:12px;min-height:100px}.demo-note{align-items:start}.search{flex-basis:100%}main{padding-top:16px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand"><span class="logo" aria-hidden="true">Q</span>Quote Desk</div><div class="topsmall">Workflow demonstration</div></div><button class="outline" id="reset">Reset demo</button></div></header>
+<main>
+<div class="demo-note"><strong>Demo only</strong><span>All quotes, names and dollar amounts are fictional. This page does not send messages, store customer data or connect to external services.</span></div>
+<div class="intro"><div><h1>Estimate follow-up</h1><p class="muted">See outstanding estimates, prioritize follow-ups and keep the next action visible.</p></div><div class="date">Illustrative workday · January 5, 2027</div></div>
+<div class="metrics" aria-label="Sample quote summary">
+<div class="metric"><label>Open estimates</label><strong id="openCount">—</strong><small>Waiting on a decision</small></div>
+<div class="metric warn"><label>Follow-ups due</label><strong id="dueCount">—</strong><small>Due today or overdue</small></div>
+<div class="metric"><label>Open quote value</label><strong id="openValue">—</strong><small>Not revenue earned</small></div>
+<div class="metric"><label>Won quote value</label><strong id="wonValue">—</strong><small>Sample accepted estimates</small></div>
+</div>
+<div class="layout">
+<section class="panel" aria-label="Estimate list">
+<div class="panel-head"><h2>Quote queue</h2><p>Sort by next action. Select an estimate to review its follow-up.</p></div>
+<div class="controls" aria-label="Filter estimates">
+<button class="filter" data-filter="all" aria-pressed="true">All</button>
+<button class="filter" data-filter="due" aria-pressed="false">Due</button>
+<button class="filter" data-filter="open" aria-pressed="false">Open</button>
+<button class="filter" data-filter="won" aria-pressed="false">Won</button>
+<button class="filter" data-filter="closed" aria-pressed="false">Closed / paused</button>
+<input class="search" id="search" placeholder="Search quotes" aria-label="Search quotes">
+</div>
+<div class="table-wrap"><table><thead><tr><th>Estimate</th><th>Amount</th><th>Next follow-up</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="foot" id="tableFoot"></div>
+</section>
+<aside class="panel" aria-label="Selected estimate">
+<div class="panel-head"><h2>Owner's next action</h2><p>Review and decide. No customer message is sent.</p></div>
+<div id="detail" class="detail"></div>
+<div class="activity" id="activity"></div>
+</aside>
+</div>
+<div class="footer">Proposed pilot: an owner-controlled quote tracker, agreed reminders and message templates within the tools the business already uses. This demo is not a production CRM.</div>
+</main>
+<script>
+'use strict';
+const REF='2027-01-05';
+const LATER='2027-01-08';
+const seed=[
+{id:'Q-1042',customer:'Sample household A',project:'Living room & hallway',value:1850,sent:'2026-12-29',next:'2027-01-02',state:'open'},
+{id:'Q-1047',customer:'Sample household B',project:'Exterior repaint',value:6200,sent:'2026-12-30',next:'2027-01-04',state:'open'},
+{id:'Q-1051',customer:'Sample household C',project:'Cabinet refinishing',value:2750,sent:'2027-01-02',next:'2027-01-05',state:'open'},
+{id:'Q-1055',customer:'Sample household D',project:'Two bedrooms',value:1350,sent:'2027-01-03',next:'2027-01-07',state:'open'},
+{id:'Q-1056',customer:'Sample property E',project:'Fence staining',value:980,sent:'2027-01-04',next:'2027-01-09',state:'open'},
+{id:'Q-1036',customer:'Sample household F',project:'Interior repaint',value:4100,sent:'2026-12-27',next:null,state:'won'},
+{id:'Q-1031',customer:'Sample household G',project:'Trim and doors',value:850,sent:'2026-12-23',next:null,state:'lost'},
+{id:'Q-1041',customer:'Sample household H',project:'Porch paint',value:1100,sent:'2026-12-29',next:null,state:'paused'}
+];
+const clone=()=>seed.map(q=>({...q}));
+let quotes=clone(), filter='all', search='', selected='Q-1042', activity=[];
+const $=id=>document.getElementById(id);
+const fmt=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+const dateFmt=d=>d?new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'—';
+const due=q=>q.state==='open'&&q.next!==null&&q.next<=REF;
+const status=q=>q.state!=='open'?q.state:q.next<REF?'overdue':q.next===REF?'today':'upcoming';
+const statusLabel=s=>({overdue:'Overdue',today:'Due today',upcoming:'Upcoming',won:'Won',lost:'Lost',paused:'Paused'}[s]);
+function el(tag,cl,text){const e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;return e;}
+function badge(q){return el('span','chip '+status(q),statusLabel(status(q)));}
+function getSelected(){return quotes.find(q=>q.id===selected);}
+function matching(q){return (filter==='all'||filter==='due'&&due(q)||filter==='open'&&q.state==='open'||filter==='won'&&q.state==='won'||filter==='closed'&&['lost','paused'].includes(q.state))&&(q.id+' '+q.customer+' '+q.project).toLowerCase().includes(search);}
+function renderMetrics(){const open=quotes.filter(q=>q.state==='open');$('openCount').textContent=open.length;$('dueCount').textContent=open.filter(due).length;$('openValue').textContent=fmt(open.reduce((a,q)=>a+q.value,0));$('wonValue').textContent=fmt(quotes.filter(q=>q.state==='won').reduce((a,q)=>a+q.value,0));}
+function renderRows(){
+ const visible=quotes.filter(matching).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999')||a.id.localeCompare(b.id));
+ if(!visible.some(q=>q.id===selected))selected=visible[0]?.id||null;
+ const body=$('rows');body.replaceChildren();
+ for(const q of visible){
+  const tr=el('tr',q.id===selected?'selected':'');
+  const name=el('td');const link=el('button','quote-link',q.customer);link.type='button';link.setAttribute('aria-label','Review '+q.id+' '+q.customer);link.addEventListener('click',()=>{selected=q.id;render();});name.append(link,el('span','cell-sub',q.id+' · '+q.project));tr.append(name,el('td','amount',fmt(q.value)));
+  const action=el('td','',dateFmt(q.next));if(q.state==='open')action.append(el('span','cell-sub',due(q)?'Needs review':'Scheduled'));tr.append(action);
+  const state=el('td');state.append(badge(q));tr.append(state);body.append(tr);
+ }
+ if(!visible.length){const tr=el('tr');const td=el('td','empty','No estimates match this view.');td.colSpan=4;tr.append(td);body.append(tr);}
+ $('tableFoot').textContent=visible.length+' of '+quotes.length+' fictional estimates';
+}
+function field(label,value){const c=el('div');c.append(el('small','',label),el('strong','',value));return c;}
+function btn(label,cl,fn,disabled=false){const b=el('button','button '+cl,label);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);return b;}
+function act(type,q){
+ if(!q||q.state!=='open')return;
+ if(type==='followup'){q.next=LATER;activity.unshift({title:q.id+' — follow-up recorded',detail:'Next review '+dateFmt(LATER)+' (simulated)'})}
+ else if(['won','lost','paused'].includes(type)){q.state=type;q.next=null;activity.unshift({title:q.id+' — marked '+type,detail:'Removed from open follow-up queue (simulated)'})}
+ else return;
+ render();
+}
+function renderDetail(){
+ const d=$('detail');d.replaceChildren();const q=getSelected();
+ if(!q){d.append(el('p','muted','Select an estimate to review its next action.'));return;}
+ const header=el('div','detail-header');const info=el('div');info.append(el('div','detail-title',q.customer),el('p','muted',q.id+' · '+q.project));header.append(info,badge(q));d.append(header);
+ const details=el('div','details');details.append(field('Quote amount',fmt(q.value)),field('Sent on',dateFmt(q.sent)),field('Next review',dateFmt(q.next)),field('Workflow',q.state==='open'?'Open estimate':'Not in open queue'));d.append(details);
+ if(q.state==='open'){
+  const title=el('h3','section-title','Follow-up message draft');d.append(title);
+  const area=el('textarea','draft');area.id='draft';area.setAttribute('aria-label','Editable follow-up message draft');
+  area.value='Hi there! Just checking in about the '+q.project.toLowerCase()+' estimate we shared. Do you have any questions, or would you like to discuss next steps? Happy to help. — Your painting team';
+  d.append(area,el('p','small','Template text for illustration. Review and personalize before any real customer contact.'));
+  const buttons=el('div','buttons');buttons.append(btn('Select draft','',()=>{area.select();area.focus();$('feedback').textContent='Draft selected. You can use Ctrl+C to copy it.'}),btn('Record follow-up (demo)','primary',()=>act('followup',q)));d.append(buttons);
+  const statusButtons=el('div','buttons');statusButtons.append(btn('Mark won','',()=>act('won',q)),btn('Mark lost','danger',()=>act('lost',q)),btn('Pause','',()=>act('paused',q)));d.append(statusButtons);
+ }else{d.append(el('p','muted','This quote has been removed from the active queue. No follow-up is scheduled.'));}
+ const feedback=el('div','message');feedback.id='feedback';feedback.setAttribute('aria-live','polite');d.append(feedback);
+}
+function renderActivity(){
+ const a=$('activity');a.replaceChildren();a.append(el('h3','section-title','Demo activity'));
+ const entries=activity.slice(0,4);
+ if(!entries.length){a.append(el('p','small','No actions recorded. Try recording a follow-up or marking a quote won.'));return;}
+ for(const ev of entries){const row=el('div','event');const dot=el('span','event-dot');const text=el('div');text.append(el('strong','',ev.title),el('time','',ev.detail));row.append(dot,text);a.append(row);}
+}
+function render(){renderMetrics();document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));renderRows();renderDetail();renderActivity();}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));
+$('search').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();render();});
+$('reset').addEventListener('click',()=>{quotes=clone();activity=[];filter='all';search='';selected='Q-1042';$('search').value='';render();});
+render();
+</script>
+</body>
+</html>
