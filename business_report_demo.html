@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business Report Generator — Workflow Demo</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f2;color:#142c2c;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#123534;color:#fff;padding:18px max(22px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:19px;letter-spacing:.01em}header small{color:#beebe0;letter-spacing:.08em;text-transform:uppercase}main{max-width:1200px;margin:auto;padding:26px 22px 44px}h1{font-size:34px;line-height:1.15;margin:14px 0 6px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 16px}.muted{color:#526c68}.notice{background:#dceee7;border:1px solid #c1ddd0;padding:12px 15px;border-radius:10px;color:#254f46}.card{background:white;border:1px solid #d6e3dd;border-radius:14px;padding:20px;box-shadow:0 2px 5px #173e3410}.toolbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:20px 0}label{display:grid;gap:5px;font-weight:600;color:#395752;font-size:13px}select,input,textarea,button{font:inherit;color:inherit}select,input,textarea{padding:10px 12px;border:1px solid #abbfb8;background:white;border-radius:9px;max-width:100%}button{background:#086b5d;color:white;border:1px solid #086b5d;padding:10px 15px;border-radius:9px;font-weight:650;cursor:pointer}button.secondary{background:white;color:#12574c;border-color:#a8c7bd}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d39b36;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric{background:#fff;border:1px solid #d6e3dd;border-radius:12px;padding:18px}.metric span{color:#56706a;font-size:13px}.metric strong{display:block;font-size:29px;line-height:1.25;margin-top:7px;letter-spacing:-.03em}.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:16px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid #e5ebe8}th{font-size:12px;color:#526c68;background:#f3f7f4}td{font-size:14px}footer{font-size:12px;color:#647b74;margin-top:24px}.pill{display:inline-block;font-size:12px;font-weight:650;background:#e1efe7;color:#215a4b;padding:4px 9px;border-radius:20px}.high{background:#fbe8d0;color:#824a12}.medium{background:#e4eaf5;color:#354d75}.bar{height:12px;border-radius:8px;background:#e2ece6;overflow:hidden}.bar i{display:block;height:100%;background:#138473;border-radius:8px}.barrow{display:grid;gap:6px;margin:17px 0}.barlabel{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f1;padding:15px;border-radius:9px;font:14px/1.6 system-ui;margin:10px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.item{display:block;width:100%;text-align:left;background:#fff;color:#173b35;border:1px solid #d6e3dd;margin:8px 0;padding:12px}.item.active{background:#e3f1eb;border-color:#298777}.item .line{display:flex;justify-content:space-between;gap:8px;align-items:center}.item small{display:block;color:#526c68;font-weight:400;margin-top:4px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}textarea{width:100%;min-height:110px;resize:vertical}#status{min-height:22px;margin:10px 0;color:#24664f;font-size:13px}@media(max-width:790px){.metrics{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:430px){header{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:23px}main{padding:18px 12px}h1{font-size:28px}.detailgrid{grid-template-columns:1fr}}</style></head><body>
+<header><b>Report Desk</b><small>Interactive demonstration · fictional data</small></header>
+<main><div class="notice">Demo only: uses a fixed set of fictional sales records; reports are generated locally in this browser.</div><h1>Business performance report</h1><p class="muted">Turn a sample order list into a clear, repeatable summary.</p>
+<div class="toolbar"><label>Reporting period<select id="period"><option value="all">All sample records</option><option value="first">Dec 1–7, 2026</option><option value="second">Dec 8–14, 2026</option></select></label><label>Category<select id="category"><option value="all">All categories</option><option>Services</option><option>Products</option><option>Support</option></select></label><button id="generate">Generate report</button><button id="reset" class="secondary">Reset</button></div>
+<div class="metrics"><div class="metric"><span>Completed orders</span><strong id="count"></strong></div><div class="metric"><span>Total order value</span><strong id="total"></strong></div><div class="metric"><span>Average order value</span><strong id="avg"></strong></div><div class="metric"><span>Categories represented</span><strong id="groups"></strong></div></div>
+<div class="columns"><section class="card"><h2>Value by category</h2><p class="muted">Breakdown of selected completed orders</p><div id="bars"></div></section><section class="card"><h2>Generated summary</h2><pre id="summary"></pre><button id="download">Download report (.txt)</button><div id="status" role="status"></div></section></div>
+<section class="card"><h2>Included records</h2><div class="scroll"><table><thead><tr><th>Order ID</th><th>Completed date</th><th>Category</th><th>Value</th></tr></thead><tbody id="rows"></tbody></table></div></section><footer>Cristian Yanni · Independent portfolio demonstration · All sample records are fictional. No external connection.</footer></main>
+<script>
+"use strict";
+const SAMPLE=[
+{id:"R-201",date:"2026-12-02",category:"Services",cents:45000},
+{id:"R-202",date:"2026-12-03",category:"Products",cents:12500},
+{id:"R-203",date:"2026-12-05",category:"Support",cents:17500},
+{id:"R-204",date:"2026-12-06",category:"Services",cents:32000},
+{id:"R-205",date:"2026-12-08",category:"Products",cents:24000},
+{id:"R-206",date:"2026-12-09",category:"Services",cents:68000},
+{id:"R-207",date:"2026-12-11",category:"Support",cents:21000},
+{id:"R-208",date:"2026-12-13",category:"Products",cents:16000}
+];
+const PERIODS={all:"All sample records",first:"Dec 1–7, 2026",second:"Dec 8–14, 2026"};
+const money=c=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
+function report(period,category){
+ if(!Object.hasOwn(PERIODS,period)||!["all","Services","Products","Support"].includes(category))throw Error("Unknown filter");
+ const records=SAMPLE.filter(r=>(period==="all"||(period==="first"?r.date<="2026-12-07":r.date>="2026-12-08"))&&(category==="all"||r.category===category));
+ const total=records.reduce((n,r)=>n+r.cents,0);
+ const groups=Object.entries(records.reduce((m,r)=>(m[r.category]=(m[r.category]||0)+r.cents,m),{})).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const average=records.length?Math.round(total/records.length):0;
+ const summary=["FICTIONAL BUSINESS REPORT",PERIODS[period]+" · "+(category==="all"?"All categories":category),"Completed orders: "+records.length,"Total order value: "+money(total),"Average order value: "+money(average),"","Category totals:",...groups.map(([name,n])=>name+": "+money(n)),"","Fictional sample data; not real business performance."].join("\n");
+ return {records,total,groups,average,summary};
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id), add=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
+ let current;
+ function render(){
+ current=report($("period").value,$("category").value);
+ const {records,total,groups,average,summary}=current;
+ $("count").textContent=records.length;$("total").textContent=money(total);$("avg").textContent=money(average);$("groups").textContent=groups.length;$("summary").textContent=summary;
+ $("bars").replaceChildren();for(const [name,n] of groups){const row=add("div");row.className="barrow";const label=add("div");label.className="barlabel";label.append(add("span",name),add("span",money(n)));const bar=add("div");bar.className="bar";const fill=add("i");fill.style.width=(total?100*n/total:0)+"%";bar.append(fill);row.append(label,bar);$("bars").append(row);}
+ $("rows").replaceChildren();for(const r of records){const tr=add("tr");for(const v of [r.id,r.date,r.category,money(r.cents)])tr.append(add("td",v));$("rows").append(tr);}
+ $("status").textContent="Report generated from selected sample records.";
+ }
+ $("generate").addEventListener("click",render);$("period").addEventListener("change",render);$("category").addEventListener("change",render);
+ $("reset").addEventListener("click",()=>{$("period").value="all";$("category").value="all";render();});
+ $("download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([current.summary],{type:"text/plain;charset=utf-8"}));const a=add("a");a.href=url;a.download="sample-business-report.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("status").textContent="Sample report download started.";});render();
+}
+
+</script></body></html>
